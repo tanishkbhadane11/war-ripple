@@ -1,0 +1,82 @@
+name: WarRipple Global CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ── Lint + Type Check ───────────────────────────────────────────────────────
+  lint:
+    name: Lint (flake8 + isort)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install lint tools
+        run: pip install flake8 isort
+
+      - name: Run flake8
+        run: flake8 src/ tests/ --max-line-length=100 --ignore=E203,W503
+
+      - name: Check import order (isort)
+        run: isort --check-only src/ tests/
+
+  # ── Unit Tests ──────────────────────────────────────────────────────────────
+  test:
+    name: Unit Tests (pytest)
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest pytest-cov
+
+      - name: Train models (needed for integration tests)
+        run: python train_all.py
+
+      - name: Run tests with coverage
+        run: |
+          pytest tests/ -v \
+            --cov=src \
+            --cov-report=term-missing \
+            --cov-report=xml \
+            --tb=short
+
+      - name: Upload coverage report
+        uses: codecov/codecov-action@v4
+        with:
+          file: coverage.xml
+          fail_ci_if_error: false
+
+  # ── Docker Build Check ──────────────────────────────────────────────────────
+  docker:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t warripple-global:ci .
+
+      - name: Verify image starts
+        run: |
+          docker run -d --name warripple-ci -p 8501:8501 warripple-global:ci
+          sleep 30
+          curl --fail http://localhost:8501/_stcore/health || exit 1
+          docker stop warripple-ci

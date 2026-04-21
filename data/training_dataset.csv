@@ -1,0 +1,21 @@
+event,country,conflict_type,intensity,oil_dependency,trade_dependency,food_dependency,fertilizer_dependency,oil_change_pct,currency_risk,market_risk,food_risk,risk_score,conflict_type_enc,geo_region
+Germany Gas Crisis,Germany,war,3,0.65,0.35,0.15,0.12,38.0,Depreciate,Fall,Low,8,3,Europe
+Egypt Wheat Shock,Egypt,war,3,0.10,0.15,0.80,0.20,18.0,Depreciate,Fall,High,9,3,Middle East
+Italy Energy Crunch,Italy,war,2,0.45,0.30,0.12,0.10,28.0,Depreciate,Fall,Low,7,2,Europe
+Turkey Grain Blockade,Turkey,war,2,0.12,0.35,0.60,0.25,15.0,Depreciate,Fall,High,8,2,Europe
+Finland Energy Exposure,Finland,sanctions,2,0.40,0.20,0.10,0.08,22.0,Depreciate,Fall,Low,6,2,Europe
+Poland Border Crisis,Poland,war,2,0.30,0.28,0.25,0.15,20.0,Depreciate,Fall,Medium,7,3,Europe
+India Oil Shift,India,sanctions,2,0.22,0.35,0.60,0.45,-5.0,Stable,Stable,Medium,5,2,Asia
+China Trade Resilience,China,sanctions,1,0.05,0.20,0.20,0.08,-3.0,Stable,Stable,Low,3,1,Asia
+USA Inflation Surge,USA,war,2,0.05,0.12,0.08,0.04,12.0,Stable,Fall,Low,5,3,Americas
+Brazil Fertilizer Shock,Brazil,war,2,0.02,0.10,0.15,0.65,10.0,Depreciate,Fall,High,7,3,Americas
+Netherlands Gas Hub,Netherlands,war,3,0.55,0.40,0.08,0.09,32.0,Depreciate,Fall,Low,8,3,Europe
+Lebanon Food Crisis,Lebanon,war,3,0.05,0.10,0.85,0.30,8.0,Depreciate,Fall,High,9,3,Middle East
+Spain Energy Shock,Spain,war,2,0.30,0.25,0.10,0.08,20.0,Depreciate,Fall,Low,6,2,Europe
+Indonesia Wheat Import,Indonesia,war,1,0.05,0.12,0.45,0.10,5.0,Depreciate,Stable,Medium,5,3,Asia
+Japan LNG Squeeze,Japan,sanctions,2,0.15,0.10,0.08,0.05,18.0,Depreciate,Fall,Low,6,2,Asia
+South Korea Energy Gap,South Korea,sanctions,2,0.10,0.12,0.10,0.06,14.0,Depreciate,Fall,Low,5,2,Asia
+UK Inflation Exposure,UK,war,2,0.08,0.18,0.12,0.06,10.0,Depreciate,Fall,Low,5,2,Europe
+Argentina Fertilizer Crunch,Argentina,war,2,0.02,0.08,0.18,0.60,8.0,Depreciate,Stable,High,7,2,Americas
+Morocco Phosphate Shift,Morocco,war,1,0.05,0.10,0.30,0.20,5.0,Depreciate,Stable,Medium,4,2,Africa
+Serbia Energy Bind,Serbia,war,2,0.50,0.15,0.20,0.10,18.0,Depreciate,Fall,Low,6,2,Europe
